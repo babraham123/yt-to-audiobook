@@ -12,11 +12,9 @@ requires-python = ">=3.10"
 dependencies = [
     "mutagen",
     # curl_cffi: yt-dlp impersonates a browser through it for YouTube's caption downloads.
-    "yt-dlp[curl-cffi]",
-    # The JS challenge solver, run by node. yt-dlp skips a version other than the one its
-    # `default` extra names; Renovate bumps the two together, and test_dependencies.py fails
-    # a bump that splits them.
-    "yt-dlp-ejs==0.9.0",
+    # default: brings yt-dlp-ejs, the JS challenge solver run by node, at the exact version
+    # yt-dlp loads, so every lock refresh moves the two together.
+    "yt-dlp[curl-cffi,default]",
 ]
 
 [project.optional-dependencies]

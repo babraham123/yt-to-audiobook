@@ -143,15 +143,16 @@ a WebVTT file, by convention `<id>.stt.vtt` in the work directory; the report th
 
 ## Dependencies
 
-`requirements.txt` pins yt-dlp, yt-dlp-ejs and mutagen by hash:
+`requirements.txt` pins yt-dlp, its dependencies and mutagen by hash:
 
 ```bash
 uv pip compile pyproject.toml --generate-hashes --universal --output-file=requirements.txt
 ```
 
-yt-dlp breaks when YouTube changes, about monthly, and the fix is a newer yt-dlp. Renovate opens
-that PR weekly, with yt-dlp and yt-dlp-ejs in one group: yt-dlp loads only the yt-dlp-ejs version
-it pins, and `tests/test_dependencies.py` fails a lock that splits them.
+yt-dlp breaks when YouTube changes, about monthly, and the fix is a newer yt-dlp. Renovate's
+weekly lock refresh brings it. yt-dlp loads only the yt-dlp-ejs version its `default` extra pins,
+so the lock takes yt-dlp-ejs through that extra, and `tests/test_dependencies.py` fails a lock
+that splits them.
 
 ## Development
 
